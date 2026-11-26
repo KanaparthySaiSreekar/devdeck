@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DevDeck</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="scroll">
+    <main id="deck">
+      <header id="ears">
+        <span class="screw" aria-hidden="true"></span>
+        <h1 class="brand">DevDeck</h1>
+        <span id="live-count"></span>
+        <button id="pin" class="ear-btn" aria-pressed="false" title="Keep on top of windows">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2h4l-.6 4 2.6 2.4H4L6.6 6z"/><path d="M8 8.4V14"/></svg>
+        </button>
+        <button id="hide" class="ear-btn" title="Hide to the tray">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9"/></svg>
+        </button>
+        <span class="screw" aria-hidden="true"></span>
+      </header>
+
+      <section id="sys" class="well" aria-label="This PC">
+        <div class="m" id="m-cpu"><i class="k">CPU</i><b class="v">–</b></div>
+        <div class="m" id="m-ram"><i class="k">RAM</i><b class="v">–</b></div>
+        <div id="m-gpus"></div>
+        <div class="m" id="m-up"><i class="k">Up</i><b class="v">–</b></div>
+        <div class="m" id="m-disk"><i class="k">Disk</i><b class="v">–</b></div>
+        <div class="m" id="m-net"><i class="k">Net</i><b class="v">–</b></div>
+      </section>
+
+      <div id="banner" role="alert" hidden></div>
+
+      <ul id="units"></ul>
+      <p id="empty" hidden>No servers yet. Add one to projects.json and it shows up here.</p>
+
+      <footer id="foot">
+        <button id="stop-all">Stop all</button>
+        <button id="edit">Edit projects</button>
+        <span id="deck-mem" title="DevDeck and its WebView2 processes"></span>
+      </footer>
+    </main>
+  </div>
+
+  <template id="unit-tpl">
+    <li class="unit" data-status="off">
+      <div class="face">
+        <span class="led" aria-hidden="true"></span>
+        <button class="name" aria-expanded="false">
+          <span class="label"></span>
+          <svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M3.5 2 6.5 5l-3 3"/></svg>
+        </button>
+        <span class="ports"></span>
+        <button class="go" title="Open in browser" hidden>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9 3h4v4"/><path d="M13 3 7.5 8.5"/><path d="M11.5 9.5V13h-8V5H7"/></svg>
+        </button>
+        <button class="power">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3.2v6.3"/><path d="M6.1 5.6a6 6 0 1 0 7.8 0"/></svg>
+        </button>
+      </div>
+      <div class="well readout">
+        <span class="state"></span>
+        <span class="up"></span>
+        <svg class="spark" viewBox="0 0 60 16" preserveAspectRatio="none" aria-hidden="true"><path class="area"/><path class="line"/></svg>
+        <span class="cpu"></span>
+        <span class="mem"></span>
+        <span class="vram" title="Dedicated GPU memory (VRAM) of the whole tree"><i>VRAM</i> <b></b></span>
+      </div>
+      <div class="detail" hidden>
+        <div class="charts">
+          <figure class="chart well" data-k="cpu">
+            <figcaption><span class="ck">CPU</span><b class="cv"></b></figcaption>
+            <svg preserveAspectRatio="none" aria-hidden="true"></svg>
+          </figure>
+          <figure class="chart well" data-k="mem">
+            <figcaption title="Private working set, like Task Manager's Memory column"><span class="ck">Memory</span><b class="cv"></b></figcaption>
+            <svg preserveAspectRatio="none" aria-hidden="true"></svg>
+          </figure>
+          <figure class="chart well" data-k="gpu" title="Busiest GPU engine, like Task Manager's GPU column" hidden>
+            <figcaption><span class="ck">GPU</span><b class="cv"></b></figcaption>
+            <svg preserveAspectRatio="none" aria-hidden="true"></svg>
+          </figure>
+        </div>
+        <dl class="stats"></dl>
+        <div class="meta"></div>
+        <div class="tree"></div>
+        <pre class="log well"></pre>
+        <div class="actions">
+          <button data-act="open">Open</button>
+          <button data-act="restart">Restart</button>
+          <button data-act="folder">Folder</button>
+          <button data-act="terminal">Terminal</button>
+          <button data-act="log">Log file</button>
+          <button data-act="kill" class="danger" hidden>End outside process</button>
+        </div>
+      </div>
+    </li>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>

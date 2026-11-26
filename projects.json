@@ -1,0 +1,41 @@
+{
+  "root": "..",
+  "projects": [
+    {
+      "name": "Chess Coach",
+      "dir": "chess-coach",
+      "cmd": "npm run dev",
+      "url": "http://127.0.0.1:5173",
+      "ports": [5173, 5174]
+    },
+    {
+      "name": "Local Inference",
+      "dir": "local-inference",
+      "cmd": "pwsh -NoLogo -NoProfile -ExecutionPolicy Bypass -File scripts\\serve.ps1",
+      "url": "http://127.0.0.1:8080",
+      "ports": [8080],
+      "gpu": true
+    },
+    {
+      "name": "locaSpoof",
+      "dir": "locaSpoof",
+      "cmd": "target\\release\\locaspoof.exe serve --no-open",
+      "url": "http://127.0.0.1:47800",
+      "ports": [47800]
+    },
+    {
+      "name": "Portfolio",
+      "dir": "portfolio",
+      "cmd": "npm run dev -- -p 3001",
+      "url": "http://localhost:3001",
+      "ports": [3001]
+    },
+    {
+      "name": "Trading Terminal",
+      "dir": "trading-terminal",
+      "cmd": "npm run dev",
+      "url": "http://127.0.0.1:3000",
+      "ports": [3000]
+    }
+  ]
+}

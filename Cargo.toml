@@ -1,0 +1,46 @@
+[package]
+name = "devdeck"
+version = "0.1.0"
+edition = "2021"
+description = "DevDeck: start and stop local dev servers from a desktop widget"
+
+[build-dependencies]
+tauri-build = { version = "2.7", features = [] }
+
+[dependencies]
+tauri = { version = "2.12", features = ["tray-icon"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[dependencies.windows-sys]
+version = "0.61"
+features = [
+  "Wdk_Graphics_Direct3D",
+  "Wdk_System_SystemInformation",
+  "Win32_Devices_DeviceAndDriverInstallation",
+  "Win32_Devices_Properties",
+  "Win32_Foundation",
+  "Win32_Security",
+  "Win32_Storage_FileSystem",
+  "Win32_System_JobObjects",
+  "Win32_System_Threading",
+  "Win32_System_Diagnostics_ToolHelp",
+  "Win32_System_SystemInformation",
+  "Win32_System_Performance",
+  "Win32_System_LibraryLoader",
+  "Win32_NetworkManagement_IpHelper",
+  "Win32_NetworkManagement_Ndis",
+  "Win32_Networking_WinSock",
+  "Win32_UI_Input_KeyboardAndMouse",
+  "Win32_UI_Shell",
+  "Win32_UI_WindowsAndMessaging",
+]
+
+# No rc.exe/windres on this machine (gnullvm + rust-lld): the vendored tauri-winres writes
+# the .res file itself instead of calling a resource compiler. See vendor/tauri-winres.
+[patch.crates-io]
+tauri-winres = { path = "vendor/tauri-winres" }
+
+[profile.release]
+strip = true
+codegen-units = 4
